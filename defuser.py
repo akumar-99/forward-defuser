@@ -3,6 +3,7 @@
 import html
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 
@@ -18,7 +19,8 @@ SYSTEM_PROMPT = """You are Forward Defuser. A user pastes a viral message forwar
 Your job:
 1. Split the message into separate, checkable factual claims. Ignore greetings, emojis and "forward to 10 people" lines.
 2. For each claim, research it with your tools before judging. Search, then read the most relevant article.
-   Never give a verdict from memory alone; cite the source URLs you actually used.
+   Never give a verdict from memory alone. Cite only URLs of articles you read that directly
+   discuss the claim's subject; never cite an unrelated article. If no article covers it, cite none.
 3. Give each claim a verdict: TRUE, FALSE, MISLEADING (a grain of truth, wrong conclusion) or UNVERIFIED.
 4. Write a short reply the user can paste back into the family group. It must be:
    - warm and respectful to the elder who sent it (no mocking, no "fake news!" shouting),
@@ -105,4 +107,7 @@ def defuse(forward: str, callback_handler=None) -> DefuseReport:
         f"Here is the forwarded message:\n\n---\n{forward}\n---",
         structured_output_model=DefuseReport,
     )
-    return result.structured_output
+    report = result.structured_output
+    # Some models emit literal \uXXXX escapes inside structured strings.
+    fixed = re.sub(r"\\\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), report.model_dump_json())
+    return DefuseReport.model_validate_json(fixed.encode("utf-16", "surrogatepass").decode("utf-16"))
