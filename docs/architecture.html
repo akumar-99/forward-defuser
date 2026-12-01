@@ -1,0 +1,76 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1200px;height:600px;overflow:hidden}
+  body{background:#FFF4D6;font-family:"Arial Rounded MT Bold","Chalkboard SE",sans-serif}
+</style></head>
+<body>
+<svg width="1200" height="600" viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg" font-weight="700">
+  <defs>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse"><circle cx="20" cy="20" r="3" fill="#FFD98A"/></pattern>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10z" fill="#2B3390"/></marker>
+  </defs>
+  <rect width="1200" height="600" fill="url(#dots)"/>
+  <text x="600" y="52" text-anchor="middle" font-size="34" fill="#2B3390">How Forward Defuser works</text>
+
+  <g font-size="20" text-anchor="middle">
+    <!-- user -->
+    <rect x="40" y="230" width="170" height="110" rx="22" fill="#FF7AA8" stroke="#2B3390" stroke-width="4"/>
+    <text x="125" y="275" fill="#fff">You</text>
+    <text x="125" y="302" fill="#fff" font-size="16">paste a forward</text>
+
+    <!-- lambda box -->
+    <rect x="280" y="110" width="560" height="380" rx="26" fill="#fff" stroke="#2B3390" stroke-width="4" stroke-dasharray="10 8"/>
+    <text x="560" y="145" fill="#2B3390">AWS Lambda + function URL (Python 3.12, arm64)</text>
+
+    <!-- web page -->
+    <rect x="310" y="175" width="160" height="70" rx="18" fill="#FFD23F" stroke="#2B3390" stroke-width="3"/>
+    <text x="390" y="207" fill="#2B3390" font-size="17">GET: web page</text>
+    <text x="390" y="230" fill="#2B3390" font-size="14">index.html</text>
+
+    <!-- agent -->
+    <rect x="490" y="200" width="320" height="250" rx="22" fill="#4CC9A6" stroke="#2B3390" stroke-width="4"/>
+    <text x="650" y="235" fill="#fff" font-size="22">Strands Agent</text>
+    <g font-size="15" fill="#1B1B2F" text-anchor="start">
+      <text x="510" y="268">1. Split forward into claims</text>
+      <text x="510" y="294">2. search_encyclopedia (tool)</text>
+      <text x="510" y="320">3. read_article (tool)</text>
+      <text x="510" y="346">4. Verdict per claim + sources</text>
+      <text x="510" y="372">5. Draft a peace-keeping reply</text>
+      <text x="510" y="398">6. Structured output (Pydantic)</text>
+    </g>
+    <text x="650" y="432" fill="#fff" font-size="13">loop: model calls tools until it has evidence</text>
+
+    <!-- bedrock -->
+    <rect x="910" y="130" width="250" height="120" rx="22" fill="#2B3390" stroke="#2B3390" stroke-width="4"/>
+    <text x="1035" y="180" fill="#fff">Amazon Bedrock</text>
+    <text x="1035" y="210" fill="#FFD23F" font-size="17">Nova 2 Lite</text>
+    <text x="1035" y="234" fill="#C9CEF5" font-size="13">swap via MODEL_ID</text>
+
+    <!-- wikipedia -->
+    <rect x="910" y="330" width="250" height="120" rx="22" fill="#FFA94D" stroke="#2B3390" stroke-width="4"/>
+    <text x="1035" y="380" fill="#fff">Wikipedia API</text>
+    <text x="1035" y="408" fill="#fff" font-size="15">live search + article reads</text>
+  </g>
+
+  <!-- arrows -->
+  <g stroke="#2B3390" stroke-width="4" fill="none" marker-end="url(#ar)">
+    <path d="M210 270 L305 215"/>
+    <path d="M210 300 L485 320"/>
+    <path d="M815 250 L905 200"/>
+    <path d="M905 220 L815 280" stroke-dasharray="6 6"/>
+    <path d="M815 360 L905 380"/>
+    <path d="M905 400 L815 400" stroke-dasharray="6 6"/>
+  </g>
+  <g font-size="14" fill="#5A5470">
+    <text x="300" y="320">POST forward</text>
+    <text x="842" y="150">prompt + tools</text>
+    <text x="830" y="430">results</text>
+  </g>
+
+  <!-- guardrails strip -->
+  <rect x="280" y="515" width="880" height="56" rx="18" fill="#fff" stroke="#2B3390" stroke-width="3"/>
+  <text x="720" y="550" text-anchor="middle" font-size="15" fill="#2B3390">Guardrails: scoped IAM role · concurrency cap 3 · 4,000-char input cap · HTML-escaped output</text>
+</svg>
+</body></html>

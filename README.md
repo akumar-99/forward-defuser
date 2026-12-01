@@ -47,6 +47,10 @@ Prints the public URL. Uses Amazon Nova by default, which needs no extra model a
 - Add fact-checking sources beyond the encyclopedia (official health and government sites).
 - A chat-app bot that replies in the group directly, with the user's approval.
 
+## Architecture
+
+![Architecture](docs/architecture.png)
+
 ## Screenshots
 
 ![Paste a forward](docs/1-paste-forward.jpg)
