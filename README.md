@@ -13,6 +13,10 @@ Amazon Bedrock. Paste a forward and it:
 4. Writes a short, warm reply you can send back to the family group: firm on facts,
    kind to the elder who sent it.
 
+## How it works (no tech degree needed)
+
+![How it works](docs/how-it-works.png)
+
 ## Architecture
 
 ```
