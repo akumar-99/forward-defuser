@@ -38,9 +38,9 @@ else
     --role "$ROLE_ARN" --timeout 120 --memory-size 512 \
     --zip-file "fileb://$BUILD/fn.zip" >/dev/null
   aws lambda wait function-active-v2 --function-name "$NAME" --region "$REGION"
-  # One request at a time caps Bedrock spend from the public URL.
+  # A low concurrency limit caps Bedrock spend from the public URL.
   aws lambda put-function-concurrency --function-name "$NAME" --region "$REGION" \
-    --reserved-concurrent-executions 1 >/dev/null
+    --reserved-concurrent-executions 3 >/dev/null
   aws lambda create-function-url-config --function-name "$NAME" --region "$REGION" \
     --auth-type NONE >/dev/null
   aws lambda add-permission --function-name "$NAME" --region "$REGION" \

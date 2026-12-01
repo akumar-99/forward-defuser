@@ -46,3 +46,9 @@ Prints the public URL. Uses Amazon Nova by default, which needs no extra model a
 - Accept screenshots of forwards (Bedrock image input) since most forwards are images.
 - Add fact-checking sources beyond the encyclopedia (official health and government sites).
 - A chat-app bot that replies in the group directly, with the user's approval.
+
+## Screenshots
+
+![Paste a forward](docs/1-paste-forward.jpg)
+![Verdicts per claim](docs/2-verdicts.jpg)
+![Reply for the family group](docs/3-family-reply.jpg)
