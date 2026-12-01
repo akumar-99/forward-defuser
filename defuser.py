@@ -23,7 +23,7 @@ Your job:
 4. Write a short reply the user can paste back into the family group. It must be:
    - warm and respectful to the elder who sent it (no mocking, no "fake news!" shouting),
    - firm on the facts, with one source link,
-   - under 80 words, in plain English,
+   - under 80 words, in plain English, with no emojis,
    - ending with something kind that keeps the family peace.
 Be concise. Do not invent sources."""
 
@@ -87,7 +87,7 @@ def read_article(title: str) -> str:
 
 def build_agent(callback_handler=None) -> Agent:
     model = BedrockModel(
-        model_id=os.environ.get("MODEL_ID", "global.anthropic.claude-sonnet-4-6"),
+        model_id=os.environ.get("MODEL_ID", "global.amazon.nova-2-lite-v1:0"),
         region_name=os.environ.get("AWS_REGION", "us-east-1"),
     )
     kwargs = {"callback_handler": callback_handler} if callback_handler is not None else {}

@@ -18,12 +18,12 @@ Amazon Bedrock. Paste a forward and it:
 ```
 Browser ──> Lambda function URL ──> AWS Lambda (Python 3.12, arm64)
                                         │
-                                        ├── Strands Agent ──> Amazon Bedrock (Claude)
+                                        ├── Strands Agent ──> Amazon Bedrock (Nova 2 Lite)
                                         └── Tools: search_encyclopedia, read_article (Wikipedia API)
 ```
 
 - **Strands Agents**: agent loop, tool calling and structured output (Pydantic `DefuseReport`).
-- **Amazon Bedrock**: Claude Sonnet via a global inference profile.
+- **Amazon Bedrock**: Amazon Nova 2 Lite via a global inference profile (set `MODEL_ID` to swap models).
 - **AWS Lambda + function URL**: serverless hosting for both the web page and the API.
 
 ## Run locally
@@ -39,7 +39,7 @@ AWS_PROFILE=<your-profile> uv run cli.py samples/hot_water.txt
 AWS_PROFILE=<your-profile> AWS_REGION=us-east-1 ./deploy.sh
 ```
 
-Prints the public URL. Requires Bedrock model access for Anthropic Claude in your account.
+Prints the public URL. Uses Amazon Nova by default, which needs no extra model access form.
 
 ## What's next
 
