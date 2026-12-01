@@ -108,6 +108,7 @@ def defuse(forward: str, callback_handler=None) -> DefuseReport:
         structured_output_model=DefuseReport,
     )
     report = result.structured_output
-    # Some models emit literal \uXXXX escapes inside structured strings.
+    # Some models emit literal \uXXXX and \" escapes inside structured strings.
     fixed = re.sub(r"\\\\u([0-9a-fA-F]{4})", lambda m: chr(int(m.group(1), 16)), report.model_dump_json())
+    fixed = fixed.replace('\\\\\\"', '\\"')
     return DefuseReport.model_validate_json(fixed.encode("utf-16", "surrogatepass").decode("utf-16"))

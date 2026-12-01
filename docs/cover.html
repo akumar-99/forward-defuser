@@ -1,0 +1,120 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+  html,body{margin:0;width:1200px;height:675px;overflow:hidden}
+  body{background:#FFF4D6;font-family:"Arial Rounded MT Bold","Chalkboard SE","Comic Sans MS",sans-serif}
+</style></head>
+<body>
+<svg width="1200" height="675" viewBox="0 0 1200 675" xmlns="http://www.w3.org/2000/svg" font-weight="700">
+  <defs>
+    <pattern id="dots" width="40" height="40" patternUnits="userSpaceOnUse">
+      <circle cx="20" cy="20" r="3" fill="#FFD98A"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="675" fill="url(#dots)"/>
+
+  <!-- ===== Uncle (left) ===== -->
+  <g transform="translate(165,300) scale(.85)">
+    <!-- body -->
+    <path d="M-110 500 v-240 q 0 -150 110 -150 q 110 0 110 150 v240z" fill="#FFA94D"/>
+    <!-- head -->
+    <circle cx="0" cy="20" r="95" fill="#F2C29B"/>
+    <!-- bald shine + side hair -->
+    <ellipse cx="-20" cy="-45" rx="28" ry="12" fill="#fff" opacity=".5"/>
+    <path d="M-95 10 q -10 -40 15 -55" stroke="#5A4636" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <path d="M95 10 q 10 -40 -15 -55" stroke="#5A4636" stroke-width="16" fill="none" stroke-linecap="round"/>
+    <!-- angry brows -->
+    <path d="M-55 -15 l40 15" stroke="#3B2E24" stroke-width="10" stroke-linecap="round"/>
+    <path d="M55 -15 l-40 15" stroke="#3B2E24" stroke-width="10" stroke-linecap="round"/>
+    <!-- eyes -->
+    <circle cx="-32" cy="18" r="10" fill="#1B1B2F"/><circle cx="32" cy="18" r="10" fill="#1B1B2F"/>
+    <!-- big moustache -->
+    <path d="M-60 60 q 30 -30 60 -5 q 30 -25 60 5 q -30 20 -60 0 q -30 20 -60 0z" fill="#3B2E24"/>
+    <!-- shouting mouth -->
+    <ellipse cx="0" cy="88" rx="22" ry="14" fill="#7A1F2B"/>
+    <!-- steam -->
+    <path d="M-110 -60 q -15 -20 0 -40 q 15 -20 0 -40" stroke="#C9C1B5" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <path d="M110 -60 q 15 -20 0 -40 q -15 -20 0 -40" stroke="#C9C1B5" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <!-- arm + phone -->
+    <path d="M80 160 q 60 -20 80 -80" stroke="#FFA94D" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <rect x="140" y="20" width="56" height="92" rx="12" fill="#2B3390" transform="rotate(15 168 66)"/>
+    <rect x="148" y="30" width="40" height="66" rx="6" fill="#8FD3FF" transform="rotate(15 168 66)"/>
+  </g>
+
+  <!-- ===== Nephew (right) ===== -->
+  <g transform="translate(1035,300) scale(.85)">
+    <path d="M-110 500 v-240 q 0 -150 110 -150 q 110 0 110 150 v240z" fill="#5B6BD8"/>
+    <circle cx="0" cy="20" r="90" fill="#E8B48A"/>
+    <!-- spiky hair -->
+    <path d="M-90 -10 l10 -60 l25 30 l15 -50 l25 40 l20 -50 l20 45 l25 -35 l10 70 q -70 -40 -150 10z" fill="#2A2238"/>
+    <!-- annoyed brows -->
+    <path d="M-50 0 l35 10" stroke="#2A2238" stroke-width="9" stroke-linecap="round"/>
+    <path d="M50 0 l-35 10" stroke="#2A2238" stroke-width="9" stroke-linecap="round"/>
+    <!-- eye-roll eyes -->
+    <circle cx="-30" cy="28" r="17" fill="#fff"/><circle cx="30" cy="28" r="17" fill="#fff"/>
+    <circle cx="-30" cy="17" r="8" fill="#1B1B2F"/><circle cx="30" cy="17" r="8" fill="#1B1B2F"/>
+    <!-- gritted teeth -->
+    <rect x="-28" y="66" width="56" height="22" rx="8" fill="#fff" stroke="#1B1B2F" stroke-width="5"/>
+    <path d="M-10 66 v22 M10 66 v22" stroke="#1B1B2F" stroke-width="4"/>
+    <!-- arm + phone -->
+    <path d="M-80 160 q -60 -20 -80 -80" stroke="#5B6BD8" stroke-width="30" fill="none" stroke-linecap="round"/>
+    <rect x="-196" y="20" width="56" height="92" rx="12" fill="#1B1B2F" transform="rotate(-15 -168 66)"/>
+    <rect x="-188" y="30" width="40" height="66" rx="6" fill="#FFD23F" transform="rotate(-15 -168 66)"/>
+  </g>
+
+  <!-- ===== Shouting bubbles ===== -->
+  <g font-size="30" fill="#fff" text-anchor="middle">
+    <g transform="translate(60,70) rotate(-8)">
+      <rect width="230" height="70" rx="24" fill="#FF5C5C"/><path d="M150 70 l20 26 l10 -26z" fill="#FF5C5C"/>
+      <text x="115" y="46">IT'S TRUE!!!</text></g>
+    <g transform="translate(910,70) rotate(8)">
+      <rect width="230" height="70" rx="24" fill="#2B3390"/><path d="M60 70 l-18 26 l-6 -26z" fill="#2B3390"/>
+      <text x="115" y="46">IT'S FAKE!!</text></g>
+  </g>
+
+  <!-- lightning between them -->
+  <path d="M430 150 l40 30 l-25 10 l45 35" stroke="#FFD23F" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+  <path d="M770 150 l-40 30 l25 10 l-45 35" stroke="#FFD23F" stroke-width="10" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- ===== The forward-bomb in the middle ===== -->
+  <g transform="translate(600,250)">
+    <!-- fuse -->
+    <path d="M0 -62 C 10 -110, 50 -120, 70 -150" stroke="#7A5230" stroke-width="8" fill="none" stroke-linecap="round"/>
+    <polygon transform="translate(72,-152)" points="0,-24 6,-7 24,-8 10,3 15,21 0,10 -15,21 -10,3 -24,-8 -6,-7" fill="#FFD23F" stroke="#FF8A00" stroke-width="3" stroke-linejoin="round"/>
+    <!-- chat bubble bomb -->
+    <rect x="-95" y="-62" width="190" height="120" rx="40" fill="#4CC9A6"/>
+    <path d="M-45 56 l-20 34 l50 -34z" fill="#4CC9A6"/>
+    <text x="0" y="-10" font-size="30" fill="#fff" text-anchor="middle">FWD x10</text>
+    <text x="0" y="30" font-size="24" fill="#E9FFF8" text-anchor="middle">MUST SHARE</text>
+    <!-- googly eyes on bubble -->
+    <circle cx="-40" cy="-78" r="18" fill="#fff" stroke="#1B1B2F" stroke-width="3"/>
+    <circle cx="-34" cy="-74" r="8" fill="#1B1B2F"/>
+    <circle cx="-2" cy="-84" r="14" fill="#fff" stroke="#1B1B2F" stroke-width="3"/>
+    <circle cx="-8" cy="-86" r="6" fill="#1B1B2F"/>
+  </g>
+
+  <!-- ===== Tiny hero snipping the fuse ===== -->
+  <g transform="translate(720,105)">
+    <ellipse cx="0" cy="0" rx="34" ry="36" fill="#FF7AA8"/>
+    <path d="M-30 -18 a30 26 0 0 1 60 0z" fill="#FFD23F" stroke="#E6A800" stroke-width="3"/>
+    <rect x="-36" y="-21" width="72" height="8" rx="4" fill="#FFD23F" stroke="#E6A800" stroke-width="3"/>
+    <circle cx="-10" cy="2" r="5" fill="#1B1B2F"/><circle cx="12" cy="2" r="5" fill="#1B1B2F"/>
+    <path d="M-8 16 q 10 10 20 0" stroke="#1B1B2F" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+  <g transform="translate(690,108) rotate(150)">
+    <path d="M0 0 L36 -9" stroke="#A7B0C0" stroke-width="6" stroke-linecap="round"/>
+    <path d="M0 0 L36 9" stroke="#A7B0C0" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="45" cy="-12" r="9" fill="none" stroke="#FF5C5C" stroke-width="5"/>
+    <circle cx="45" cy="12" r="9" fill="none" stroke="#FF5C5C" stroke-width="5"/>
+  </g>
+  <text x="760" y="70" font-size="26" fill="#FF5C5C" transform="rotate(12 760 70)">snip!</text>
+
+  <!-- ===== Title ===== -->
+  <g text-anchor="middle">
+    <text x="600" y="535" font-size="62" font-weight="900" fill="#2B3390">Forward <tspan fill="#FF5C5C">Defuser</tspan></text>
+    <text x="600" y="575" font-size="24" fill="#5A5470">fact-check the family forward, keep the family peace</text>
+  </g>
+  <!-- peace heart -->
+  <path transform="translate(600,625) scale(1.2)" d="M0 18 C -30 -2, -20 -26, 0 -12 C 20 -26, 30 -2, 0 18z" fill="#FF7AA8"/>
+</svg>
+</body></html>

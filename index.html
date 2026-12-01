@@ -5,42 +5,159 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forward Defuser</title>
 <style>
-  body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #1f2328; }
-  h1 { margin-bottom: .25rem; }
-  p.sub { margin-top: 0; color: #59636e; }
-  textarea { width: 100%; min-height: 150px; font: inherit; padding: .75rem; box-sizing: border-box; }
-  button { margin-top: .75rem; padding: .6rem 1.2rem; font: inherit; cursor: pointer; }
-  .claim { border-left: 4px solid #8c959f; padding: .5rem .75rem; margin: .75rem 0; background: #f6f8fa; }
-  .TRUE { border-color: #1a7f37; } .FALSE { border-color: #cf222e; }
-  .MISLEADING { border-color: #bf8700; } .UNVERIFIED { border-color: #8c959f; }
-  .verdict { font-weight: 700; }
-  .reply { white-space: pre-wrap; background: #dafbe1; padding: .75rem; border-radius: 6px; }
-  a { word-break: break-all; }
+  :root { --ink:#2B3390; --red:#FF5C5C; --pink:#FF7AA8; --mint:#4CC9A6; --sun:#FFD23F; --orange:#FFA94D; --cream:#FFF4D6; --muted:#5A5470; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; color: var(--ink);
+    font-family: "Arial Rounded MT Bold", "Chalkboard SE", "Comic Sans MS", system-ui, sans-serif;
+    background: var(--cream) radial-gradient(#FFD98A 3px, transparent 3.5px) 0 0 / 40px 40px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 2rem 1rem 3rem; }
+  header { text-align: center; margin-bottom: 1.5rem; }
+  .logo { font-size: 3.4rem; font-weight: 900; margin: .2rem 0; letter-spacing: -1px; }
+  .logo span { color: var(--red); }
+  .tag { color: var(--muted); font-size: 1.15rem; margin: 0; }
+  .bubbles { display: flex; justify-content: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
+  .b { color: #fff; padding: .35rem .9rem; border-radius: 18px; font-size: .95rem; box-shadow: 0 3px 0 rgba(0,0,0,.15); }
+  .b1 { background: var(--red); transform: rotate(-6deg); }
+  .b2 { background: var(--ink); transform: rotate(5deg); }
+  .b3 { background: var(--orange); transform: rotate(-3deg); }
+
+  .card { background: #fff; border: 4px solid var(--ink); border-radius: 26px; padding: 1.2rem; box-shadow: 8px 8px 0 var(--ink); }
+  textarea {
+    width: 100%; min-height: 150px; font: inherit; font-size: 1rem; color: var(--ink);
+    border: 3px dashed var(--mint); border-radius: 18px; padding: .9rem; background: #F3FFFB; resize: vertical;
+  }
+  textarea:focus { outline: none; border-style: solid; }
+  .row { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center; margin-top: .9rem; }
+  button {
+    font: inherit; cursor: pointer; border: 3px solid var(--ink); border-radius: 999px;
+    padding: .6rem 1.3rem; background: #fff; color: var(--ink); box-shadow: 4px 4px 0 var(--ink);
+    transition: transform .08s, box-shadow .08s;
+  }
+  button:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
+  #go { background: var(--red); color: #fff; font-size: 1.2rem; padding: .7rem 1.6rem; }
+  .try { font-size: .85rem; padding: .4rem .9rem; background: var(--sun); }
+  .hint { color: var(--muted); font-size: .9rem; }
+
+  #out { margin-top: 2rem; }
+  .loading { text-align: center; font-size: 1.2rem; }
+  .bomb { font-size: 4rem; display: inline-block; animation: wobble .6s ease-in-out infinite; }
+  @keyframes wobble { 0%,100% { transform: rotate(-12deg) scale(1); } 50% { transform: rotate(12deg) scale(1.1); } }
+  .overall { text-align: center; font-size: 1.5rem; margin: 0 0 1.2rem; }
+
+  .claim { position: relative; background: #fff; border: 3px solid var(--ink); border-radius: 22px; padding: 1rem 1rem 1rem 1.2rem; margin: 1.1rem 0; box-shadow: 5px 5px 0 var(--ink); animation: pop .35s ease-out both; }
+  .claim:nth-child(2) { animation-delay: .1s } .claim:nth-child(3) { animation-delay: .2s } .claim:nth-child(4) { animation-delay: .3s }
+  @keyframes pop { from { opacity: 0; transform: scale(.9) translateY(10px); } to { opacity: 1; transform: none; } }
+  .stamp {
+    position: absolute; top: -16px; right: 14px; transform: rotate(8deg);
+    color: #fff; padding: .3rem .9rem; border-radius: 10px; font-size: 1rem; letter-spacing: 1px; border: 3px solid var(--ink);
+  }
+  .TRUE .stamp { background: var(--mint); } .FALSE .stamp { background: var(--red); }
+  .MISLEADING .stamp { background: var(--orange); } .UNVERIFIED .stamp { background: #9AA0B5; }
+  .claim h3 { margin: .2rem 0 .4rem; font-size: 1.1rem; padding-right: 7rem; }
+  .claim p { margin: 0 0 .5rem; color: var(--muted); font-family: system-ui, sans-serif; line-height: 1.45; }
+  .claim a { color: var(--ink); font-size: .85rem; word-break: break-all; font-family: system-ui, sans-serif; }
+
+  .reply-wrap { margin-top: 2rem; }
+  .reply-wrap h2 { margin: 0 0 .6rem; }
+  .reply {
+    position: relative; background: #DCF8C6; border: 3px solid var(--ink); border-radius: 22px 22px 22px 4px;
+    padding: 1rem 1.1rem; white-space: pre-wrap; font-family: system-ui, sans-serif; line-height: 1.5; color: #1B1B2F;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .copy { margin-top: .9rem; background: var(--mint); color: #fff; }
+
+  .soon { margin-top: 3rem; }
+  .soon h2 { text-align: center; font-size: 1.8rem; margin-bottom: .3rem; }
+  .soon .sub { text-align: center; color: var(--muted); margin: 0 0 1.2rem; }
+  .modes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+  .mode { background: #fff; border: 3px solid var(--ink); border-radius: 20px; padding: 1rem; box-shadow: 5px 5px 0 var(--ink); }
+  .mode .ic { font-size: 2rem; }
+  .mode h3 { margin: .3rem 0; }
+  .mode p { margin: 0; color: var(--muted); font-family: system-ui, sans-serif; font-size: .92rem; line-height: 1.4; }
+  .meter { font-size: .8rem; margin-top: .5rem; color: var(--ink); }
+  .dream {
+    margin-top: 1.4rem; text-align: center; background: var(--ink); color: #fff; border-radius: 22px;
+    padding: 1.1rem; font-size: 1.15rem; transform: rotate(-1deg); box-shadow: 6px 6px 0 var(--red);
+  }
+  footer { text-align: center; color: var(--muted); font-size: .85rem; margin-top: 2.5rem; }
 </style>
 </head>
 <body>
-<h1>Forward Defuser</h1>
-<p class="sub">Paste the viral forward from the family group. Get the facts, and a reply that keeps the peace.</p>
-<textarea id="forward" placeholder="Paste the forwarded message here..."></textarea>
-<button id="go">Defuse it</button>
-<div id="out"></div>
+<main>
+  <header>
+    <div class="bubbles"><span class="b b1">IT'S TRUE!!!</span><span class="b b3">FWD x10</span><span class="b b2">IT'S FAKE!!</span></div>
+    <div class="logo">Forward <span>Defuser</span></div>
+    <p class="tag">Fact-check the family forward. Keep the family peace.</p>
+  </header>
+
+  <section class="card">
+    <textarea id="forward" placeholder="Paste that forward from the family group here... we won't tell Uncle."></textarea>
+    <div class="row">
+      <button id="go">Defuse it ✂️</button>
+      <button class="try" data-s="0">Try: anthem forward</button>
+      <button class="try" data-s="1">Try: health forward</button>
+    </div>
+    <p class="hint">Takes about 30 seconds. The agent reads real sources before judging.</p>
+  </section>
+
+  <div id="out"></div>
+
+  <section class="soon">
+    <h2>Coming soon: bots in your chats</h2>
+    <p class="sub">WhatsApp and Telegram bots. You choose how much privacy you give up.</p>
+    <div class="modes">
+      <div class="mode"><div class="ic">🙋</div><h3>Ad hoc</h3>
+        <p>Reply to the forward and tag the bot. It answers in seconds, with sources.</p>
+        <div class="meter">Privacy: 🔒🔒🔒</div></div>
+      <div class="mode"><div class="ic">⏰</div><h3>Periodic</h3>
+        <p>A daily digest that checks the group's forwards and replies once, politely.</p>
+        <div class="meter">Privacy: 🔒🔒</div></div>
+      <div class="mode"><div class="ic">🛡️</div><h3>Always on</h3>
+        <p>Every forward gets scanned as it lands. Fakes get defused before anyone panics.</p>
+        <div class="meter">Privacy: 🔒</div></div>
+    </div>
+    <div class="dream">The dream: pitch it to WhatsApp, so fake forwards can't be forwarded at all. 💣➡️🕊️</div>
+  </section>
+
+  <footer>Built with Strands Agents, Amazon Bedrock and AWS Lambda</footer>
+</main>
 <script>
+const SAMPLES = [
+  "*PROUD MOMENT FOR EVERY INDIAN*\nUNESCO has just declared our Jana Gana Mana the BEST NATIONAL ANTHEM IN THE WORLD!!\nAlso NASA confirms Diwali is the only festival visible from space.\nMedia will not show you this. Forward to 10 groups!",
+  "Good morning! Important health message from a senior doctor:\nDrinking hot water with lemon every morning KILLS cancer cells. Big pharma is hiding this!\nAlso, the Eiffel Tower grows taller in summer. Science is amazing!\nPlease share with your loved ones."
+];
+const box = document.getElementById('forward');
 const out = document.getElementById('out');
-const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LOADING = ['Reading the forward...', 'Asking the encyclopedia...', 'Checking with Wikipedia aunty...', 'Drafting a reply Uncle will accept...'];
+document.querySelectorAll('.try').forEach(b => b.onclick = () => { box.value = SAMPLES[b.dataset.s]; });
 document.getElementById('go').onclick = async () => {
-  out.innerHTML = '<p>Checking the facts... (about 30 seconds)</p>';
+  let i = 0;
+  out.innerHTML = `<div class="loading"><div class="bomb">💣</div><p id="msg">${LOADING[0]}</p></div>`;
+  const t = setInterval(() => { const m = document.getElementById('msg'); if (m) m.textContent = LOADING[++i % LOADING.length]; }, 4000);
   try {
-    const r = await fetch(location.href, { method: 'POST', headers: {'content-type': 'application/json'},
-      body: JSON.stringify({ forward: document.getElementById('forward').value }) });
+    const r = await fetch(location.href, { method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({ forward: box.value }) });
     const d = await r.json();
-    if (!r.ok) throw new Error(d.error || r.status);
-    out.innerHTML = `<h2>${esc(d.overall)}</h2>` + d.claims.map(c => `
-      <div class="claim ${esc(c.verdict.toUpperCase())}">
-        <div class="verdict">${esc(c.verdict)}</div><div>${esc(c.claim)}</div>
-        <p>${esc(c.explanation)}</p>
-        ${c.sources.filter(s => /^https?:\/\//.test(s)).map(s => `<div><a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a></div>`).join('')}
-      </div>`).join('') + `<h2>Reply for the family group</h2><div class="reply">${esc(d.family_reply)}</div>`;
-  } catch (e) { out.innerHTML = `<p>Something went wrong: ${esc(e.message)}</p>`; }
+    if (!r.ok) throw new Error(d.error || d.message || r.status);
+    out.innerHTML = `<p class="overall">🧯 ${esc(d.overall)}</p>` +
+      `<div>${d.claims.map(c => `
+        <div class="claim ${esc(c.verdict.toUpperCase())}">
+          <span class="stamp">${esc(c.verdict.toUpperCase())}</span>
+          <h3>${esc(c.claim)}</h3>
+          <p>${esc(c.explanation)}</p>
+          ${c.sources.filter(s => /^https?:\/\//.test(s)).map(s => `<div>📚 <a href="${esc(s)}" target="_blank" rel="noopener">${esc(s)}</a></div>`).join('')}
+        </div>`).join('')}</div>` +
+      `<div class="reply-wrap"><h2>💬 Reply for the family group</h2><div class="reply" id="reply">${esc(d.family_reply)}</div>
+       <button class="copy" id="copy">Copy reply</button></div>`;
+    document.getElementById('copy').onclick = async e => {
+      await navigator.clipboard.writeText(document.getElementById('reply').textContent);
+      e.target.textContent = 'Copied! Peace restored 🕊️';
+    };
+  } catch (e) {
+    out.innerHTML = `<div class="card"><p>💥 Something went wrong: ${esc(e.message)}. Try again in a moment.</p></div>`;
+  } finally { clearInterval(t); }
 };
 </script>
 </body>
